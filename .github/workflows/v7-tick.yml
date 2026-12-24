@@ -1,0 +1,17 @@
+name: v7-tick
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tick V7 cloud bot
+        run: |
+          curl -fsS --max-time 55 "https://v7-smart-bot.vercel.app/api/tick?key=${{ secrets.TICK_KEY }}" || true
