@@ -2,16 +2,27 @@ name: v7-tick
 
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '*/10 * * * *'
   workflow_dispatch: {}
 
 permissions:
   contents: read
 
+concurrency:
+  group: v7-cloud-runner
+  cancel-in-progress: false
+
 jobs:
   tick:
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     steps:
-      - name: Tick V7 cloud bot
+      - name: continuous tick every ~30s (up to 5h45m, then queued job continues)
+        env:
+          TICK_KEY: ${{ secrets.TICK_KEY }}
         run: |
-          curl -fsS --max-time 55 "https://v7-smart-bot.vercel.app/api/tick?key=${{ secrets.TICK_KEY }}" || true
+          END=$((SECONDS + 20700))
+          while [ $SECONDS -lt $END ]; do
+            curl -fsS --max-time 55 "https://v7-smart-bot.vercel.app/api/tick?key=${TICK_KEY}" > /dev/null || true
+            sleep 27
+          done
