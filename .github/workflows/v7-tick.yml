@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
-      - name: continuous tick every ~30s (unified account: BTC + ETH)
+      - name: continuous tick every ~30s (unified account BTC + ETH)
         env:
           TICK_KEY: ${{ secrets.TICK_KEY }}
         run: |
