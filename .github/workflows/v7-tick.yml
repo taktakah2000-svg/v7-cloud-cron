@@ -18,16 +18,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
-      - name: continuous tick every ~30s for BTC and ETH
+      - name: continuous tick every ~30s (unified account: BTC + ETH)
         env:
           TICK_KEY: ${{ secrets.TICK_KEY }}
-          ETH_TICK_KEY: ${{ secrets.ETH_TICK_KEY }}
         run: |
           END=$((SECONDS + 20700))
           while [ $SECONDS -lt $END ]; do
-            curl -fsS --max-time 40 "https://v7-smart-bot.vercel.app/api/tick?key=${TICK_KEY}" > /dev/null || true
-            curl -fsS --max-time 40 "https://v7-smart-bot-eth.vercel.app/api/tick?key=${ETH_TICK_KEY}" > /dev/null || true
-            sleep 27
+            curl -fsS --max-time 45 "https://v7-smart-bot.vercel.app/api/tick?key=${TICK_KEY}" > /dev/null || true
+            sleep 24
           done
       - name: queue next runner (self-perpetuating 24/7)
         if: always()
